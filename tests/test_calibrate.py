@@ -104,3 +104,13 @@ def test_model_round_trips_through_joblib(tmp_path):
     loaded = joblib.load(path)
     frame = _assembled([2.0, 6.0], ["MID", "FWD"], [1.0, 0.7])
     pd.testing.assert_frame_equal(loaded.apply(frame), cal.apply(frame))
+
+
+def test_a_forward_group_just_under_two_hundred_rows_keeps_its_correction():
+    """Ten gameweeks hold 179 to 220 sixty-minute forwards, so a floor of 200
+    switched their correction off about every other week while the other
+    positions kept theirs, and the captain ranking moved with it."""
+    ep, actual, _ = _fit_rows(n=1000)
+    pos = pd.Series(["MID"] * 821 + ["FWD"] * 179)
+    cal = CalibrationModel().fit(ep, actual, pos)
+    assert set(cal.by_pos) == {"MID", "FWD"}

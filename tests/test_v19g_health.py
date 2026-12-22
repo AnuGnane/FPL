@@ -22,7 +22,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from gaffer.artifacts import COMPONENT_COLS, save_components
-from gaffer.models.calibrate import CalibrationModel
+from gaffer.models.calibrate import MIN_ROWS, CalibrationModel
 from gaffer.models.persistence import save_model
 from gaffer.web.app import create_app
 from gaffer.web.routers.meta import calibration_health, team_model_health
@@ -77,7 +77,7 @@ def test_a_fitted_calibration_names_all_four_positions(client):
     assert cal["fitted_positions"] == ["GKP", "DEF", "MID", "FWD"]
     assert cal["missing"] == []
     assert cal["by_pos"]["GKP"] == pytest.approx(0.43)
-    assert cal["min_rows"] == 200
+    assert cal["min_rows"] == MIN_ROWS
     assert cal["saved_at"] is not None
 
 

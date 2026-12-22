@@ -38,7 +38,15 @@ from __future__ import annotations
 import pandas as pd
 
 POSITION_GROUPS = ["GKP", "DEF", "MID", "FWD"]
-MIN_ROWS = 200
+MIN_ROWS = 100
+"""Sixty-minute rows a position needs in the holdout to be corrected at all.
+
+Under it a position gets no correction while the others keep theirs, so it
+sinks in every ranking across positions. Ten gameweeks hold 160 to 230
+forwards and about 200 goalkeepers, so the floor of 200 this replaced sat
+inside their normal range and switched them off about every other week
+(specs/2026-12-22-calibration-floor-design.md).
+"""
 
 
 class CalibrationModel:
