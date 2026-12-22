@@ -988,7 +988,9 @@ community base rates, context rather than a gate), `scripts/v10_dnp.py` and
 `scripts/v10_shrunk_arm.py` (v10's DNP denominator and the withdrawn
 shrunk-modes arm), `scripts/v12_w3_support.py` (v12 W3's captain-support
 gate) and `scripts/v12_w4_arms.py` with `scripts/v12_w4_autosub_cf.py`
-(v12 W4's role and density arms, prediction and decision halves). Drivers
+(v12 W4's role and density arms, prediction and decision halves), and
+`scripts/cal_floor.py` (the calibration floor's two arms, read off one set
+of weekly refits). Drivers
 nothing runs any more live in `scripts/archive/` (v18g).
 
 Where the numbers live: `docs/superpowers/ROADMAP.md` (per-cycle results),
@@ -1627,6 +1629,14 @@ except F-81, F-91 and F-92: F-81 is open as `needs-mac` PR #134 (#107 relanded
 linear), and F-91 and F-92 wait on it; F-77, the other `needs-mac`
 package, has merged.
 `HOLIDAY.md` is the record.
+
+**The calibration floor** (2026-12-22). A position is corrected once it has
+100 sixty-minute rows in the last ten gameweeks, down from 200. Forwards and
+goalkeepers hold about 200, so the old floor switched their correction off in
+about half of all retrains, and forwards then sank in the captain ranking.
+Over last season the forwards' shortfall halved (+0.95 to +0.46 points a
+start); the season replay showed no harm (+16.6, SE 17.2, K = 5), not a gain.
+The change reaches the advice at the next `gaffer train`.
 
 ## 12. What is pending and what was left open
 

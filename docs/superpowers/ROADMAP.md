@@ -345,7 +345,7 @@ it is `research/2026-08-25-improvement-research.md`.
 10. ~~The in-app chat~~ (shipped as v19f's question box) — v16 deferred it, gated on a few briefs read: a question box on This Week over the same facts document the brief reads, the same no-tools command, the same truth check on every answer
 11. **The bonus head sees goals** (09-04 review item 3, `research/2026-09-04-current-state-review.md`): feed `e_goals`, `e_assists` and `position` to the bonus model — the review's clearest structural defect. The model cycle's first arm; replay-gated
 12. **Bound `e_gc_model`** (item 4): a Dixon-Coles sanity floor so 0.035 expected goals conceded cannot be served. Replay-gated; v19g pre-registered the band (`p_cs` 0.02–0.85, `e_gc` 0.15–4.0) as a strict xfail rail, so the clip is measured by removing the mark
-13. ~~A GKP calibration delta~~ — closed by accrual and pinned in v19g (four keys, the floor named on Health)
+13. ~~A GKP calibration delta~~ — closed by accrual and pinned in v19g (four keys, the floor named on Health); it reopened as counts drifted, for forwards too, and the calibration floor block under Shipped closed it
 14. **Bank the price reading minutes before the solve** (v19g's price-timing reading): a midday solve reads a log dated the night before, so the term charges nothing or reads unknown; the Thursday 18:00 run is the first that can show a charge
 
 The model cycle (11–13, plus the news ablation, C1; the role replay above is closed)
@@ -453,6 +453,16 @@ usually the thing you cannot test*, not the lines: every card of the seven was
 found by asking what a test would have to fake.
 
 ## Shipped
+
+### The calibration floor (gate passed 2026-12-22)
+`MIN_ROWS` in `src/gaffer/models/calibrate.py` goes from 200 to 100. Ten
+gameweeks hold about 200 goalkeepers and 160 to 230 forwards, so the old floor
+dropped their correction in about half of all retrains while defenders and
+midfielders kept about +0.9. Head half: forwards' bias +0.954 to +0.464 and
+RMSE 3.643 to 3.576 over 329 rows. Replay half, K = 5: +16.6, SE 17.2, which
+is no harm and not a gain. Takes effect at the next `gaffer train`. No pin
+moved. Driver `scripts/cal_floor.py`.
+Spec `2026-12-22-calibration-floor-design.md`.
 
 ### v19h — code health and the docs (done, merged `9e28f71` 2026-09-16)
 `starred_at` written once and preserved on the watchlist, the column
